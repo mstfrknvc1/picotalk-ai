@@ -1,19 +1,11 @@
 # Raspberry Pi Pico W tarafı
 
-Pico W üzerinde MicroPython çalışır. Donanım bağlantıları ve tam kurulum
-[ana README](../README.md) içindedir. Firmware'i
-[resmî Pico W sayfasından](https://micropython.org/download/RPI_PICO_W/) indirin;
-UF2 ikilisi bu repoda dağıtılmaz.
+Mikrofon, buton, amfi ve hoparlör uçlarını GPIO ve fiziksel pin numaralarıyla
+[donanım bağlantıları tablosunda](../docs/DONANIM_BAGLANTILARI.md) bulabilirsiniz.
 
-`main.py` ve `pico_hoparlor.py` kartın köküne birlikte yüklenir.
-Bilgisayardaki `bilgisayar` klasöründe, uygun COM portuyla:
-
-```powershell
-.\.venv\Scripts\mpremote.exe connect list
-.\.venv\Scripts\mpremote.exe connect COM5 fs cp ..\raspberry\pico_hoparlor.py :/pico_hoparlor.py
-.\.venv\Scripts\mpremote.exe connect COM5 fs cp ..\raspberry\main.py :/main.py
-.\.venv\Scripts\mpremote.exe connect COM5 reset
-```
+Pico W üzerinde MicroPython çalışır. Donanım bağlantıları ve bilgisayar
+tarafının kurulumu [ana README](../README.md) içindedir.
+`main.py` Bluetooth bas-konuş programı, `pico_hoparlor.py` ses çalma modülüdür.
 
 ## Kayıt ayarları
 

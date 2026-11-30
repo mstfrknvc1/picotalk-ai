@@ -74,6 +74,8 @@ aynı şekilde çalıştığı iddia edilmez. Pico W, Raspberry Pi 4/5 bilgisaya
 ## Bağlantılar
 
 Güç kesikken bağlayın. GP numarası GPIO adıdır, fiziksel pin sırası değildir.
+Pinlerin görevleri, buton uçları, hoparlör bağlantısı ve güç kontrolleri için
+[ayrıntılı bağlantı tablosunu](docs/DONANIM_BAGLANTILARI.md) inceleyin.
 
 | Donanım ucu | Pico W | Fiziksel pin |
 | --- | --- | ---: |
@@ -81,13 +83,17 @@ Güç kesikken bağlayın. GP numarası GPIO adıdır, fiziksel pin sırası de�
 | INMP441 WS / LRCL | GP11 | 15 |
 | INMP441 SD / DOUT | GP12 | 16 |
 | INMP441 VDD | 3V3(OUT) | 36 |
-| INMP441 GND ve L/R | GND | 13 veya 18 |
-| Buton | GP14 ile GND arasına | 19 ve 18 |
+| INMP441 GND | GND | 13 |
+| INMP441 L/R | GND (sol kanal) | 18 |
+| Buton birinci kontak | GP14 | 19 |
+| Buton ikinci kontak | GND | 18 |
 | MAX98357A BCLK | GP16 | 21 |
 | MAX98357A LRC | GP17 | 22 |
 | MAX98357A DIN | GP18 | 24 |
 | MAX98357A GND | GND | 23 |
 | MAX98357A VIN | USB ile beslenirken VBUS (5 V) | 40 |
+| Hoparlör bir ucu | MAX98357A SPK+ | Pico'ya bağlanmaz |
+| Hoparlör diğer ucu | MAX98357A SPK− | Pico'ya/GND'ye bağlanmaz |
 
 Hoparlörü MAX98357A'nın `SPK+` ve `SPK−` uçlarına bağlayın; `SPK−` GND'ye
 bağlanmaz. Buton dahili pull-up kullanır. Mikrofon L/R ucu 3V3'e bağlıysa
@@ -130,26 +136,7 @@ Ollama `http://127.0.0.1:11434` üzerinde erişilebilir olmalıdır. Servis aç�
 değilse ayrı bir PowerShell penceresinde `ollama serve` çalıştırın ve o pencereyi
 açık bırakın. Zaten çalışıyorsa ikinci bir sunucu başlatmanız gerekmez.
 
-### 3. Pico firmware ve kodlar
-
-[Pico W MicroPython indirme sayfasından](https://micropython.org/download/RPI_PICO_W/)
-Bluetooth ve I2S destekli Pico W firmware'ini edinin. Geliştirmede kullanılan
-yerel dosyanın adı `RPI_PICO_W-20260824-v1.29.0.uf2` idi; ikili dosya bu repoda
-yeniden dağıtılmaz. Diğer firmware sürümleriyle canlı uyumluluk doğrulanmamıştır.
-BOOTSEL'e basılı tutarak USB'ye bağlayın, UF2 dosyasını `RPI-RP2` sürücüsüne kopyalayın.
-
-Normal USB bağlantısında Thonny seri porta bağlıysa bağlantısını kesin.
-Aşağıdaki komutları `bilgisayar` klasöründe çalıştırın; `COM5` yerine listeden
-kendi portunuzu seçin:
-
-```powershell
-.\.venv\Scripts\mpremote.exe connect list
-.\.venv\Scripts\mpremote.exe connect COM5 fs cp ..\raspberry\pico_hoparlor.py :/pico_hoparlor.py
-.\.venv\Scripts\mpremote.exe connect COM5 fs cp ..\raspberry\main.py :/main.py
-.\.venv\Scripts\mpremote.exe connect COM5 reset
-```
-
-### 4. Başlatma
+### 3. Başlatma
 
 Ollama ve Bluetooth açıkken, `bilgisayar` klasöründe:
 
@@ -221,3 +208,17 @@ Bu repodaki proje kodları ve belgeleri [MIT lisansı](LICENSE) ile paylaşılı
 Bağımlılıkların, model ağırlıklarının, MicroPython firmware'inin ve Windows ses
 bileşenlerinin kendi koşulları geçerlidir; proje lisansı bunları yeniden lisanslamaz.
 Kaynaklar ve üçüncü taraf notları [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) içindedir.
+
+## Garanti ve sorumluluk bildirimi
+
+PicoTalk AI eğitim ve deney amaçlı bir prototiptir. Kod ve bağlantı rehberi
+mevcut haliyle sunulur; belirli bir amaç için uygunluk, hatasız çalışma veya
+donanım uyumluluğu garantisi verilmez. Kullanıcı kendi kartının, mikrofonunun,
+amfisinin, hoparlörünün ve güç kaynağının özelliklerini kontrol etmekten ve
+kurulumu doğru yapmaktan sorumludur.
+
+Yürürlükteki hukukun izin verdiği ölçüde geliştiriciler, projenin kullanımı veya
+yanlış bağlantı/besleme nedeniyle oluşabilecek donanım hasarı, veri kaybı ve
+diğer zararlardan sorumluluk kabul etmez. Esas lisans metni [LICENSE](LICENSE)
+dosyasıdır. Bu bildirim kanunen sınırlandırılamayan sorumlulukları ortadan
+kaldırdığı şeklinde yorumlanmamalıdır.
