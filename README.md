@@ -77,6 +77,11 @@ Güç kesikken bağlayın. GP numarası GPIO adıdır, fiziksel pin sırası de�
 Pinlerin görevleri, buton uçları, hoparlör bağlantısı ve güç kontrolleri için
 [ayrıntılı bağlantı tablosunu](docs/DONANIM_BAGLANTILARI.md) inceleyin.
 
+![PicoTalk AI devre çizimi: Pico W, INMP441, bas-konuş butonu, MAX98357A ve hoparlör bağlantıları](docs/assets/picotalk-ai-devre.png)
+
+*Proje raporundaki devre çizimi. GND pinleri ortak toprak hattını paylaşır;
+çizimde ve tabloda farklı GND pinleri kullanılması aynı elektriksel bağlantıyı sağlar.*
+
 | Donanım ucu | Pico W | Fiziksel pin |
 | --- | --- | ---: |
 | INMP441 SCK / BCLK | GP10 | 14 |

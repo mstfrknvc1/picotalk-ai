@@ -4,6 +4,14 @@ Bu tablo **Raspberry Pi Pico W / Pico WH (RP2040)** ve repodaki varsayılan
 kod içindir. Raspberry Pi 4/5'in 40 pinli başlığı için kullanılmaz.
 Kabloları takıp çıkarmadan önce USB dahil tüm beslemeyi kesin.
 
+## Devre çizimi
+
+![PicoTalk AI: Pico W, INMP441 mikrofon, buton, MAX98357A amfi ve hoparlör devre çizimi](assets/picotalk-ai-devre.png)
+
+Çizim proje raporundan alınmıştır; özgün araç işareti korunmuştur.
+Tüm GND pinleri ortak topraktır. Çizimde mikrofonun GND/L/R hattı başka bir
+GND pinine ulaşır; aşağıdaki tablonun GND bağlantılarıyla elektriksel olarak eşdeğerdir.
+
 `GP10` gibi adlar GPIO etiketidir; `14` gibi fiziksel numaralar kartın pin
 sırasıdır. USB konektörü üstte, bileşenlerin bulunduğu yüz size bakarken sol
 üst pin 1'dir; sol sütun aşağı doğru 20'ye, sağ sütun alt uçtan yukarı 40'a
