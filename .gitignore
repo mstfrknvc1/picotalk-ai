@@ -1,0 +1,46 @@
+# Python ortamı ve önbellekleri
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Anahtarlar ve yerel ayarlar
+.env
+.env.*
+!.env.example
+*.dpapi
+*.pem
+*.key
+
+# Kişisel sesler ve büyük model dosyaları
+kayitlar/
+*.wav
+*.mp3
+*.pcm
+.whisper-cache/
+ollama-models/
+tts-model/
+vosk-model*/
+*.onnx
+*.bin
+*.safetensors
+*.gguf
+*.uf2
+
+# Yedek, rapor ve dağıtım paketleri
+yedekler/
+dagitim/
+rapor_calisma/
+*.rar
+*.zip
+*.7z
+*.docx
+*.pdf
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,9 @@
+# Mevcut ortamla eslestirilmis dogrudan bagimliliklar.
+# Windows x64 / Python 3.11 icin requirements-lock.txt kullanin.
+mpremote==1.29.0
+bleak==3.1.0
+faster-whisper==1.2.1
+numpy==2.4.6
+winrt-Windows.Media.SpeechSynthesis==4!10.0.28000.2957; sys_platform == "win32"
+winrt-Windows.Storage.Streams==4!10.0.28000.2957; sys_platform == "win32"
+audioop-lts; python_version >= "3.13"
