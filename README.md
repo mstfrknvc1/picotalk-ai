@@ -11,16 +11,10 @@ Ollama'nın ve asistan programının çalışıyor olması gerekir. Modeller Pic
 
 ## Çalışma akışı
 
-```mermaid
-flowchart LR
-    A[Buton + INMP441] --> B[Pico W: RAM kaydı]
-    B -->|Bluetooth LE| C[Windows: ses iyileştirme]
-    C --> D[Whisper small / CPU int8]
-    D --> E[Ollama / yerel Qwen]
-    E --> F[Windows Türkçe sesi]
-    F --> G[8 kHz mono IMA ADPCM WAV]
-    G -->|Bluetooth LE| H[Pico W + MAX98357A + hoparlör]
-```
+INMP441 ile ses kaydı → Pico W RAM tamponu → Bluetooth LE ile bilgisayara aktarım
+→ ses iyileştirme → Whisper small (CPU int8) → Ollama üzerinden yerel Qwen
+→ Windows Türkçe sesi → 8 kHz mono IMA ADPCM WAV → Bluetooth LE ile Pico'ya aktarım
+→ MAX98357A ve hoparlörden çalma.
 
 Varsayılan model `qwen2.5-coder:7b`'dir. Ana program parametresiz çalışır:
 `bilgisayar/main.py`. Vosk, Gemini ve OpenAI denemeleri geliştirme geçmişindedir;
@@ -81,6 +75,9 @@ Pinlerin görevleri, buton uçları, hoparlör bağlantısı ve güç kontroller
 
 *Proje raporundaki devre çizimi. GND pinleri ortak toprak hattını paylaşır;
 çizimde ve tabloda farklı GND pinleri kullanılması aynı elektriksel bağlantıyı sağlar.*
+
+Çizimdeki bileşen görselleri ve çizim aracı: [Cirkit Designer](https://www.cirkitdesigner.com/).
+Görseldeki özgün araç işareti korunmuştur.
 
 | Donanım ucu | Pico W | Fiziksel pin |
 | --- | --- | ---: |

@@ -20,6 +20,14 @@ Python paketlerinin tam geliştirme ortamı sürüm kaydı
 `bilgisayar/requirements-lock.txt` dosyasındadır. Paketleri yeniden dağıtırken
 ilgili sürümlerin lisans ve bildirim dosyalarını ayrıca inceleyin.
 
+## Devre çizimi ve görsel bileşenler
+
+`docs/assets/picotalk-ai-devre.png`, proje raporundaki devre çizimidir.
+Çizim aracı ve bileşen görselleri için kaynak:
+[Cirkit Designer](https://www.cirkitdesigner.com/). Görseldeki araç işareti
+korunmuştur. Üçüncü taraf bileşen görselleri ve araç markası üzerindeki haklar
+ilgili sahiplerine aittir; projenin MIT lisansı bu hakları yeniden lisanslamaz.
+
 ## İlk incelenen örnek
 
 Geliştirme başlangıcında INMP441–ESP32–Vosk örneği incelendi:

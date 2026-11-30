@@ -8,7 +8,8 @@ Kabloları takıp çıkarmadan önce USB dahil tüm beslemeyi kesin.
 
 ![PicoTalk AI: Pico W, INMP441 mikrofon, buton, MAX98357A amfi ve hoparlör devre çizimi](assets/picotalk-ai-devre.png)
 
-Çizim proje raporundan alınmıştır; özgün araç işareti korunmuştur.
+Çizim proje raporundan alınmıştır. Çizimde kullanılan araç ve bileşen görselleri:
+[Cirkit Designer](https://www.cirkitdesigner.com/). Özgün araç işareti korunmuştur.
 Tüm GND pinleri ortak topraktır. Çizimde mikrofonun GND/L/R hattı başka bir
 GND pinine ulaşır; aşağıdaki tablonun GND bağlantılarıyla elektriksel olarak eşdeğerdir.
 
